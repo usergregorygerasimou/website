@@ -251,3 +251,67 @@ a {
   padding: 4rem 0 2rem;
   text-align: center;
 }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 1rem;
+    background-color: var(--color-primary);
+  }
+  
+  .logo {
+    order: 1;
+  }
+  
+  /* Language Switcher */
+  .navbar > div:last-child {
+    order: 2;
+    margin-left: auto;
+  }
+  
+  .nav-links {
+    order: 3;
+    width: 100%;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    font-size: 0.95rem;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .section {
+    padding: 4rem 0;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .btn {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .ctas {
+    flex-direction: column;
+    width: 100%;
+    padding: 0 1rem;
+  }
+  
+  /* For the contact page flex container */
+  .container[style*="display: flex"] {
+    flex-direction: column;
+    gap: 2rem !important;
+  }
+}

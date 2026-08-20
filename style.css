@@ -620,7 +620,34 @@ body.menu-open .navbar { background: transparent; backdrop-filter: none; box-sha
 .drawer-foot a:hover { color: var(--color-accent); }
 
 /* ------------------------------------------------------------
-   5. Hero motion
+   5. Hero — inner pages
+   The navbar sits on top of the hero, so short inner heroes need
+   to reserve room for it; otherwise a title that wraps to two
+   lines rides up into the navigation.
+   ------------------------------------------------------------ */
+
+.hero-inner {
+  height: auto;
+  min-height: 340px;
+  padding-top: calc(var(--nav-h) + 1.5rem);
+  padding-bottom: 3rem;
+}
+.hero-inner--tall { min-height: 420px; }
+
+.hero-inner .hero-content { padding-block: 1rem; }
+.hero-inner .hero-title { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+
+@media (max-width: 900px) {
+  .hero-inner {
+    min-height: 260px;
+    padding-top: calc(var(--nav-h) + 0.5rem);
+    padding-bottom: 2rem;
+  }
+  .hero-inner--tall { min-height: 300px; }
+}
+
+/* ------------------------------------------------------------
+   5b. Hero motion
    ------------------------------------------------------------ */
 
 img.hero-background {

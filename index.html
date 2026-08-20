@@ -6,21 +6,63 @@
     <title>Aegean RIB Experience | Premium Ενοικιάσεις Σκαφών & VIP Μεταφορές</title>
     <meta name="description" content="Ενοικιάσεις πολυτελών σκαφών RIB στη Σάμο. VIP μεταφορές σε Αγαθονήσι, Λειψούς, Αρκιούς, Πάτμο. Ιδιωτικές κρουαζιέρες.">
     <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>/* painted before the stylesheet arrives */
+      body{margin:0;background:#0A192F}
+      #loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0A192F}
+    </style>
 </head>
-<body>
+<body class="is-loading">
+
+    <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+    <div id="loader" role="status" aria-live="polite" aria-label="ΦΟΡΤΩΣΗ">
+        <div class="loader-inner">
+            <div class="loader-logo">
+                <img src="images/logo.png" alt="Aegean RIB Experience" width="1180" height="341">
+            </div>
+            <div class="loader-track"><div class="loader-bar"></div></div>
+            <div class="loader-meta">
+                <span>ΠΥΘΑΓΟΡΕΙΟ · ΣΑΜΟΣ</span>
+                <span><b id="loader-pct">0</b>%</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="scroll-progress"></div>
+
 
     <nav class="navbar">
-        <div class="logo" style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">Aegean RIB</div>
+        <a class="logo" href="index.html" aria-label="Aegean RIB Experience"><img src="images/logo.png" alt="Aegean RIB Experience" width="1180" height="341"></a>
         <div class="nav-links">
-            <a href="index.html" style="color: var(--color-accent);">Αρχική</a>
+            <a href="index.html" aria-current="page">Αρχική</a>
             <a href="about.html">Εταιρεία</a>
             <a href="services.html">Υπηρεσίες</a>
             <a href="fleet.html">Ο Στόλος Μας</a>
             <a href="destinations.html">Προορισμοί</a>
             <a href="contact.html">Επικοινωνία</a>
         </div>
-        <div style=" font-weight: 600;"><span style="color: var(--color-accent); margin-right: 5px;">GR</span><a href="en/index.html" style="color: white;">EN</a></div>
+            <div class="lang-switch"><span class="is-current">GR</span><span class="sep">/</span><a href="en/index.html">EN</a></div>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Μενού"><i></i><i></i><i></i></button>
     </nav>
+
+    <div class="drawer" id="drawer">
+        <nav aria-label="Μενού"><a href="index.html" aria-current="page">Αρχική</a>
+            <a href="about.html">Εταιρεία</a>
+            <a href="services.html">Υπηρεσίες</a>
+            <a href="fleet.html">Ο Στόλος Μας</a>
+            <a href="destinations.html">Προορισμοί</a>
+            <a href="contact.html">Επικοινωνία</a></nav>
+        <div class="drawer-foot">
+            <a href="tel:+306938697500">+30 693 869 7500</a>
+            <a href="mailto:gregorygerasimou@hotmail.com">gregorygerasimou@hotmail.com</a>
+            <div class="lang-switch"><span class="is-current">GR</span><span class="sep">/</span><a href="en/index.html">EN</a></div>
+        </div>
+    </div>
 
     <header class="hero">
         <img class="hero-background" src="images/hero-rib-lagoon.jpg" alt="Πολυτελές σκάφος στο Αιγαίο">
@@ -28,18 +70,19 @@
             <h1 class="hero-title">AEGEAN RIB EXPERIENCE</h1>
             <p class="hero-subtitle">Πολυτελείς Ενοικιάσεις Σκαφών & VIP Μεταφορές στη Σάμο</p>
             <div class="ctas">
-                <a href="services.html" class="btn btn-primary">Οι Υπηρεσίες Μας</a>
-                <a href="contact.html" class="btn btn-outline">Κράτηση</a>
+                <a href="services.html" class="btn btn-primary"><span>Οι Υπηρεσίες Μας</span></a>
+                <a href="contact.html" class="btn btn-outline"><span>Κράτηση</span></a>
             </div>
         </div>
+        <div class="scroll-cue" aria-hidden="true"><i></i><span>ΚΥΛΗΣΤΕ</span></div>
     </header>
 
-    <section class="section">
+    <section class="section" id="main">
         <div class="container">
-            <h2 class="section-title">Ανακαλύψτε το Αιγαίο</h2>
+            <h2 class="section-title" data-reveal>Ανακαλύψτε το Αιγαίο</h2>
             
             <div class="grid">
-                <div class="card">
+                <div class="card" data-reveal="0.00">
                     <div class="card-img-wrapper">
                         <img src="images/aegean-islets.jpg" alt="VIP Μεταφορές" class="card-img">
                     </div>
@@ -49,11 +92,11 @@
                             Γρήγορες και πολυτελείς μεταφορές σε Αγαθονήσι, Λειψούς, Αρκιούς, Πάτμο, Λέρο και Κουσάντασι. 
                             Ταξιδέψτε με απόλυτη άνεση και στυλ.
                         </p>
-                        <a href="services.html" class="btn btn-outline-accent">Περισσότερα</a>
+                        <a href="services.html" class="btn btn-outline-accent"><span>Περισσότερα</span></a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-reveal="0.09">
                     <div class="card-img-wrapper">
                         <img src="images/blue-cave.jpg" alt="Ιδιωτικές Κρουαζιέρες" class="card-img">
                     </div>
@@ -62,11 +105,11 @@
                         <p class="card-desc">
                             Ζήστε την εμπειρία των κρυμμένων θησαυρών του Αιγαίου με προσαρμοσμένες ιδιωτικές κρουαζιέρες από το Πυθαγόρειο Σάμου.
                         </p>
-                        <a href="services.html" class="btn btn-outline-accent">Περισσότερα</a>
+                        <a href="services.html" class="btn btn-outline-accent"><span>Περισσότερα</span></a>
                     </div>
                 </div>
 
-                <div class="card">
+                <div class="card" data-reveal="0.18">
                     <div class="card-img-wrapper">
                         <img src="images/rib-pythagoreio.jpg" alt="Σκάφη Συνοδείας" class="card-img">
                     </div>
@@ -75,7 +118,7 @@
                         <p class="card-desc">
                             Επαγγελματικές και αξιόπιστες υπηρεσίες σκαφών συνοδείας, προσαρμοσμένες στις μοναδικές ναυτικές σας απαιτήσεις.
                         </p>
-                        <a href="services.html" class="btn btn-outline-accent">Περισσότερα</a>
+                        <a href="services.html" class="btn btn-outline-accent"><span>Περισσότερα</span></a>
                     </div>
                 </div>
             </div>
@@ -92,6 +135,21 @@
             <p style="color: var(--color-text-muted); font-size: 0.9rem;">&copy; 2026 Aegean RIB Experience. Με την επιφύλαξη παντός δικαιώματος.</p>
         </div>
     </footer>
+
+
+    <div class="dock">
+        <a class="wa" href="https://wa.me/306938697500" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.6a8.4 8.4 0 1 1 15.4-4.3z"/><path d="M9 8.5c.2-.5.4-.5.7-.5h.4c.2 0 .4 0 .6.5l.7 1.5c.1.3 0 .5-.1.7l-.4.5c-.2.2-.2.3 0 .6a6 6 0 0 0 2.6 2.2c.3.2.5.1.6-.1l.5-.6c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5a1.7 1.7 0 0 1-1.2 1.5 3 3 0 0 1-2-.2 9.3 9.3 0 0 1-4.5-4.3 3.4 3.4 0 0 1-.5-2z"/></svg>
+        </a>
+        <a class="tel" href="tel:+306938697500" aria-label="Τηλέφωνο">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.5h3l1.5 3.7-1.9 1.4a12 12 0 0 0 5.6 5.6l1.4-1.9 3.7 1.5v3a1.7 1.7 0 0 1-1.9 1.7A16.6 16.6 0 0 1 4.5 5.4 1.7 1.7 0 0 1 6.2 3.5z"/></svg>
+        </a>
+        <button id="to-top" type="button" aria-label="Επιστροφή στην κορυφή">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>
+        </button>
+    </div>
+
+    <script src="app.js" defer></script>
 
 </body>
 </html>

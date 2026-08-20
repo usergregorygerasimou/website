@@ -682,6 +682,12 @@ body.ready .ctas { transition-delay: 0.28s; }
 }
 body.ready .hero-title::after { width: 120px; }
 
+/* The RIB in the hero photo sits right where the buttons land, so drop
+   the calls to action clear of it. The extra top padding on the hero
+   offsets the shift, keeping the headline where it was. */
+.hero:not(.hero-inner) { padding-top: 5.5rem; }
+.hero:not(.hero-inner) .hero-subtitle { margin-bottom: 8rem; }
+
 /* scroll cue */
 .scroll-cue {
   position: absolute;

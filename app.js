@@ -223,30 +223,47 @@
   }
 
   /* ---------------------------------------------------------
-     8. Booking form — hands the enquiry to WhatsApp,
-        since a static site has nowhere to post it
+     8. Booking form
+        Posts to Formspree in the background so the visitor stays
+        on the page, with the result shown inline.
      --------------------------------------------------------- */
   var form = $('#booking-form');
   if (form) {
+    var status = $('#form-status');
+    var button = form.querySelector('button[type="submit"]');
+
+    var say = function (msg, state) {
+      if (!status) return;
+      status.textContent = msg;
+      status.className = 'form-status' + (state ? ' is-' + state : '');
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var d = new FormData(form);
-      var v = function (k) { return (d.get(k) || '').toString().trim(); };
-      var L = function (k) { return form.getAttribute('data-l-' + k) || k; };
 
-      if (!v('name')) { form.elements.name.focus(); return; }
+      if (!form.checkValidity()) {
+        say(form.getAttribute('data-invalid'), 'error');
+        var bad = form.querySelector(':invalid');
+        if (bad) bad.focus();
+        return;
+      }
 
-      var text = [
-        form.getAttribute('data-intro'),
-        '',
-        L('name') + ': ' + v('name'),
-        L('service') + ': ' + v('service'),
-        L('email') + ': ' + (v('email') || '-'),
-        '',
-        v('message')
-      ].join('\n');
+      say(form.getAttribute('data-sending'), 'busy');
+      if (button) button.disabled = true;
 
-      window.open('https://wa.me/306938697500?text=' + encodeURIComponent(text), '_blank', 'noopener');
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        say(form.getAttribute('data-ok'), 'ok');
+      }).catch(function () {
+        say(form.getAttribute('data-err'), 'error');
+      }).then(function () {
+        if (button) button.disabled = false;
+      });
     });
   }
 })();

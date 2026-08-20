@@ -96,15 +96,16 @@
             </div>
             
             <div style="flex: 1; min-width: 300px; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
-                <form id="booking-form" novalidate style="display: flex; flex-direction: column; gap: 1rem;"
-                      data-intro="Hello! I'd like to ask about a booking:" data-l-name="Name" data-l-email="Email" data-l-service="Service">
+                <form id="booking-form" action="https://formspree.io/f/xrpzjedw" method="POST" style="display: flex; flex-direction: column; gap: 1rem;"
+                      data-sending="Sending…" data-ok="Thank you. We have your request and will reply the same day." data-err="The message did not go through. Try again, or call us on +30 693 869 7500." data-invalid="Please add your name and a valid email address.">
+                    <input type="hidden" name="_subject" value="New booking enquiry — Aegean RIB Experience">
                     <div>
                         <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 500;">Name</label>
                         <input type="text" name="name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="John Doe">
                     </div>
                     <div>
                         <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 500;">Email</label>
-                        <input type="email" name="email" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="john@example.com">
+                        <input type="email" name="email" required style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="john@example.com">
                     </div>
                     <div>
                         <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 500;">Desired Service</label>
@@ -119,8 +120,9 @@
                         <label style="display: block; margin-bottom: 0.5rem; color: var(--color-primary); font-weight: 500;">Message</label>
                         <textarea rows="4" name="message" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="Tell us about your plans..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;"><span>Send on WhatsApp</span></button>
-                    <p style="color: var(--color-text-muted); font-size: 0.85rem; text-align: center; margin-top: -0.25rem;">Your message opens ready to send on WhatsApp.</p>
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;"><span>Send request</span></button>
+                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                    <p style="color: var(--color-text-muted); font-size: 0.85rem; text-align: center; margin-top: -0.25rem;">Or message us directly on <a href="https://wa.me/306938697500" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: underline;">WhatsApp</a>.</p>
                 </form>
             </div>
 

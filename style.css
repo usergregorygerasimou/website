@@ -802,6 +802,35 @@ input:focus, select:focus, textarea:focus {
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
 }
 
+/* Booking form feedback — empty until the script has something to say */
+.form-status {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: center;
+  border-radius: 4px;
+  transition: padding 0.3s var(--ease-out), margin 0.3s var(--ease-out);
+}
+.form-status:empty { display: none; }
+.form-status.is-busy  { color: var(--color-text-muted); }
+.form-status.is-ok {
+  color: #1B6E4A;
+  background: rgba(27, 110, 74, 0.08);
+  border: 1px solid rgba(27, 110, 74, 0.22);
+  padding: 0.85rem 1rem;
+}
+.form-status.is-error {
+  color: #A3352B;
+  background: rgba(163, 53, 43, 0.07);
+  border: 1px solid rgba(163, 53, 43, 0.22);
+  padding: 0.85rem 1rem;
+}
+
+button[type="submit"]:disabled { opacity: 0.6; cursor: progress; }
+
+/* the browser's own invalid styling is too loud for this form */
+.form-status ~ * :invalid, #booking-form :invalid { box-shadow: none; }
+
 /* ------------------------------------------------------------
    10. Floating contact dock
    ------------------------------------------------------------ */
